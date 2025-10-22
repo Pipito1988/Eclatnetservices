@@ -10,13 +10,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    <!-- Skip Link para Acessibilidade -->
+    <a href="#main-content" class="skip-link">Passer au contenu principal</a>
+
     <!-- Loader -->
-    <div class="loader-wrapper">
-        <div class="loader"></div>
+    <div class="loader-wrapper" aria-hidden="true">
+        <div class="loader" role="status" aria-label="Chargement de la page"></div>
     </div>
 
     <!-- Navbar -->
-    <nav class="navbar">
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
         <div class="container">
             <a href="/" class="logo">
                 <img src="assets/images/logo.jpg" alt="ÉclatNet Logo">
@@ -26,15 +29,16 @@
                 <a href="services.html">Services</a>
                 <a href="about.html">À propos</a>
                 <a href="contact.html">Contact</a>
+                <a href="devis.html" class="devis-btn">Devis</a>
             </div>
-            <div class="menu-btn">
-                <i class="fas fa-bars"></i>
-            </div>
+            <button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="hero">
+    <header class="hero" role="banner">
         <div class="container">
             <div class="hero-content scroll-animation">
                 <h1>Bienvenue chez ÉclatNet</h1>
@@ -48,7 +52,7 @@
     </header>
 
     <!-- Seção Principal -->
-    <main>
+    <main id="main-content" role="main">
         <!-- Seção de Serviços -->
         <section class="services-preview">
             <div class="container">
@@ -129,7 +133,7 @@
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer role="contentinfo">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-info">
@@ -149,15 +153,15 @@
                     <h4>Contact</h4>
                     <p><i class="fas fa-phone"></i> +33 6 38 04 91 53</p>
                     <p><i class="fas fa-envelope"></i> eclatnetservices255@gmail.com</p>
-                    <p><i class="fas fa-map-marker-alt"></i> 93250 Villemomble, France</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 19 Rue Offenbach, 93250 Villemomble</p>
                 </div>
                 <div class="footer-social">
                     <h4>Suivez-nous</h4>
                     <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Suivez-nous sur Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Suivez-nous sur Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Suivez-nous sur Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Suivez-nous sur LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>

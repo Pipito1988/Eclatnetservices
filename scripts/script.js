@@ -13,7 +13,12 @@ const menuBtn = document.querySelector('.menu-btn');
 const navLinks = document.querySelector('.nav-links');
 
 menuBtn.addEventListener('click', () => {
+    const isExpanded = navLinks.classList.contains('active');
     navLinks.classList.toggle('active');
+
+    // Atualizar ARIA attributes
+    menuBtn.setAttribute('aria-expanded', !isExpanded);
+    menuBtn.setAttribute('aria-label', !isExpanded ? 'Fermer le menu' : 'Ouvrir le menu');
 });
 
 // Fechar menu ao clicar em um link
@@ -93,22 +98,22 @@ if (contactForm) {
         const message = this.querySelector('#message').value.trim();
         
         if (!name || !email || !message) {
-            showAlert('Veuillez remplir tous les champs obligatoires', 'error');
+            showToast('Veuillez remplir tous les champs obligatoires', 'error');
             return;
         }
-        
+
         if (!isValidEmail(email)) {
-            showAlert('Veuillez entrer une adresse email valide', 'error');
+            showToast('Veuillez entrer une adresse email valide', 'error');
             return;
         }
-        
+
         // Simulação de envio
         const submitBtn = this.querySelector('.submit-btn');
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
-        
+
         setTimeout(() => {
-            showAlert('Message envoyé avec succès!', 'success');
+            showToast('Message envoyé avec succès!', 'success');
             this.reset();
             submitBtn.disabled = false;
             submitBtn.innerHTML = 'Envoyer';
@@ -121,37 +126,64 @@ function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// Sistema de Alertas
-function showAlert(message, type = 'info') {
-    const alertDiv = document.createElement('div');
-    alertDiv.className = `alert alert-${type}`;
-    alertDiv.innerHTML = `
-        <div class="alert-content">
-            <span>${message}</span>
-            <button class="alert-close">&times;</button>
+// Sistema de Notificações Toast
+function showToast(message, type = 'info', title = '') {
+    // Criar container se não existir
+    let toastContainer = document.querySelector('.toast-container');
+    if (!toastContainer) {
+        toastContainer = document.createElement('div');
+        toastContainer.className = 'toast-container';
+        document.body.appendChild(toastContainer);
+    }
+
+    // Ícones por tipo
+    const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        warning: 'fa-exclamation-triangle',
+        info: 'fa-info-circle'
+    };
+
+    // Títulos padrão
+    const defaultTitles = {
+        success: 'Succès',
+        error: 'Erreur',
+        warning: 'Attention',
+        info: 'Information'
+    };
+
+    const toastTitle = title || defaultTitles[type];
+    const icon = icons[type] || icons.info;
+
+    // Criar toast
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <i class="fas ${icon} toast-icon"></i>
+        <div class="toast-content">
+            <div class="toast-title">${toastTitle}</div>
+            <div class="toast-message">${message}</div>
         </div>
+        <button class="toast-close" aria-label="Fermer">&times;</button>
     `;
-    
-    document.body.appendChild(alertDiv);
-    
-    setTimeout(() => {
-        alertDiv.classList.add('show');
-    }, 10);
-    
-    const closeBtn = alertDiv.querySelector('.alert-close');
-    closeBtn.addEventListener('click', () => {
-        alertDiv.classList.remove('show');
-        setTimeout(() => {
-            alertDiv.remove();
-        }, 300);
+
+    toastContainer.appendChild(toast);
+
+    // Animar entrada
+    setTimeout(() => toast.classList.add('show'), 10);
+
+    // Fechar ao clicar no botão
+    toast.querySelector('.toast-close').addEventListener('click', () => {
+        removeToast(toast);
     });
-    
-    setTimeout(() => {
-        alertDiv.classList.remove('show');
-        setTimeout(() => {
-            alertDiv.remove();
-        }, 300);
-    }, 5000);
+
+    // Auto remover após 5 segundos
+    setTimeout(() => removeToast(toast), 5000);
+}
+
+function removeToast(toast) {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 300);
 }
 
 // Adicionar classes de animação aos elementos
@@ -202,7 +234,7 @@ const SUBMIT_DELAY = 5000; // 5 segundos
 function canSubmit() {
     const now = Date.now();
     if (now - lastSubmitTime < SUBMIT_DELAY) {
-        showAlert('Veuillez patienter quelques secondes avant de réessayer', 'error');
+        showToast('Veuillez patienter quelques secondes avant de réessayer', 'warning');
         return false;
     }
     lastSubmitTime = now;
